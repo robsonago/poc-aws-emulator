@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: orders-poc
+
+app:
+  aws:
+    region: ${AWS_REGION:us-east-1}
+    # Preenchidos pelo .env.emulator (./poc.sh up). Vazio = app recusa subir.
+    endpoint: ${AWS_ENDPOINT_URL:}
+    ca-bundle: ${AWS_CA_BUNDLE:}
+  resources:
+    queue-name: orders-queue
+    table-name: orders
+    bucket-name: poc-orders-receipts
+  listener:
+    enabled: true
+    poll-delay-ms: 500

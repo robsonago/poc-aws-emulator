@@ -1,0 +1,5 @@
+.env.emulator
+app/target/
+.idea/
+*.iml
+.vscode/
